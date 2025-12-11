@@ -1,486 +1,792 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Structures Presentation</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-/* 1. THE SETUP - CYBER THEME */
-* { box-sizing: border-box; }
-body {
-  background-color: #050505;
-  display: grid;
-  gap: 30px;
-  grid-template-columns: 1fr;
-  margin: 0;
-  min-height: 100vh;
-  padding: 40px 0;
-  place-items: center;
-  font-family: 'Rajdhani', sans-serif;
-}
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #0f172a; }
-::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 5px; }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STRUCT.IO • Slide Deck — Data Structures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" />
 
-.slide-container {
-  align-items: center;
-  background-color: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 16px;
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
-  display: flex;
-  flex-direction: column;
-  height: 720px;
-  justify-content: center;
-  overflow: hidden;
-  padding: 60px;
-  position: relative;
-  width: 1280px;
-}
+  <style>
+  :root{
+    --bg-dark:#0b0f1a;
+    --panel:#0f172a;
+    --accent1:#06b6d4;
+    --accent2:#d946ef;
+    --accent3:#84cc16;
+    --glass: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.04);
+    --w:1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#030617 0%, #03102a 100%);font-family:'Rajdhani',sans-serif;color:#e6eef6}
+  body::before{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(6,182,212,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6,182,212,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    mix-blend-mode:overlay;
+  }
 
-/* Cyber Grid Background */
-.slide-container::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background-image: 
-    linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-  z-index: 0;
-}
-.slide-container > * { position: relative; z-index: 1; }
+  .stage{position:relative;z-index:2;max-width:var(--w);margin:28px auto;padding:28px;min-height:640px;display:flex;align-items:center;justify-content:center}
+  .deck{position:relative;width:100%;height:720px;overflow:hidden;border-radius:18px;border:1px solid var(--card-border);background:var(--panel);box-shadow:0 20px 80px rgba(2,6,23,0.7)}
+  .track{display:flex;height:100%;transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1)}
+  .slide{min-width:100%;padding:60px;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:flex-start}
 
-/* 2. TYPOGRAPHY */
-.slide-container h1, .slide-container h2, .slide-container h3, .slide-container .slide-title {
-  font-family: 'Orbitron', sans-serif; text-transform: uppercase; margin: 0;
-}
-.slide-container h1 {
-  font-size: 80px;
-  background: linear-gradient(90deg, #06b6d4, #d946ef);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
-  margin-bottom: 20px;
-}
-.slide-container h2, .slide-container .slide-title {
-  color: #f8fafc; font-size: 48px; margin-bottom: 40px;
-  border-left: 5px solid #d946ef; padding-left: 20px;
-  text-shadow: 0 0 10px rgba(217, 70, 239, 0.5); width: 100%; text-align: left;
-}
-.slide-container p, .slide-container li { color: #e2e8f0; font-size: 24px; line-height: 1.6; font-weight: 500; }
-.slide-container .subtitle { color: #94a3b8; font-size: 28px; letter-spacing: 2px; text-transform: uppercase; }
+  .title{font-family:'Orbitron',sans-serif;font-size:54px;letter-spacing:1px;color:transparent;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text}
+  .subtitle{color:#9fb8cb;font-size:18px;text-transform:uppercase}
+  .h2{font-size:34px;color:#f5f7fb;margin:12px 0}
+  p{color:#c7d9e6;line-height:1.6}
 
-/* 3. LAYOUTS */
-.content-area { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; width: 100%; }
-.two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; }
-ul { list-style: none; padding: 0; }
-li { margin-bottom: 20px; padding-left: 30px; position: relative; }
-li::before { content: '\f054'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: #06b6d4; position: absolute; left: 0; top: 4px; }
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;align-items:start}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:20px;border:1px solid rgba(255,255,255,0.03)}
+  pre.code{background:#07101a;color:#e6f6f9;padding:18px;border-radius:12px;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;font-size:13px;overflow:auto;border:1px solid rgba(0,0,0,0.4)}
 
-/* Images & Wrappers */
-.image-wrapper {
-  border-radius: 12px; overflow: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.5);
-  border: 1px solid #06b6d4; height: 400px; position: relative;
-  background: rgba(0,0,0,0.3); display: grid; place-items: center;
-}
-.image-wrapper svg { width: 80%; height: 80%; filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.3)); }
+  .tiles{display:flex;gap:20px;width:100%}
+  .tile{flex:1;padding:18px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03)}
+  .tile h4{margin:0 0 8px 0;color:var(--accent1)}
 
-/* Tiles */
-.tiled-content { display: flex; gap: 30px; width: 100%; justify-content: center; }
-.tile {
-  background: rgba(30, 41, 59, 0.6); border: 1px solid #334155; border-radius: 12px;
-  padding: 30px; flex: 1; text-align: center; backdrop-filter: blur(5px);
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-.tile:hover { transform: translateY(-10px); border-color: #d946ef; }
-.tile .icon { font-size: 50px; margin-bottom: 20px; background: linear-gradient(45deg, #06b6d4, #d946ef); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.tile h3 { color: #f8fafc; font-size: 28px; margin-bottom: 15px; }
+  .nav{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:space-between;align-items:center;padding:0 32px;pointer-events:none}
+  .arrows{pointer-events:auto}
+  .arrow-btn{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:10px;color:#dbeffd;cursor:pointer;backdrop-filter:blur(4px)}
+  .arrow-btn:active{transform:scale(.98)}
+  .dots{display:flex;gap:10px;pointer-events:auto}
+  .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+  .dot.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:0 6px 18px rgba(217,70,239,0.12)}
 
-/* Interactive Tile Class */
-.clickable-tile { cursor: pointer; position: relative; overflow: hidden; }
-.clickable-tile::after {
-    content: 'CLICK FOR INFO';
-    position: absolute; bottom: 0; left: 0; width: 100%;
-    background: #d946ef; color: white; font-size: 14px; padding: 5px 0;
-    transform: translateY(100%); transition: transform 0.3s;
-}
-.clickable-tile:hover::after { transform: translateY(0); }
-.clickable-tile:hover { box-shadow: 0 0 30px rgba(217, 70, 239, 0.4); border-color: #d946ef; }
+  @media(max-width:900px){.cols{grid-template-columns:1fr}.title{font-size:40px}.deck{height:680px}}
+  @media(max-width:520px){.stage{padding:16px}.deck{height:700px}.slide{padding:28px}.title{font-size:30px}.h2{font-size:24px}}
+    /* Slide fade animation */
+  .slide{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(0.16,1,0.3,1), transform .8s cubic-bezier(0.16,1,0.3,1);}
+  .slide.active{opacity:1;transform:translateY(0);}
 
-/* Apps Tiles */
-.image-tile { flex: 1; display: flex; flex-direction: column; gap: 15px; }
-.image-tile .image-wrapper { height: 200px; }
-.image-tile p { text-align: center; font-size: 20px; color: #94a3b8; }
+  /* Floating slide counter */
+  #slideCounter{
+    position:absolute;top:18px;right:28px;z-index:10;
+    color:#9fb8cb;font-size:16px;font-family:'Orbitron';
+  }
 
-/* Bleed Layout */
-.slide-container.bleed-image-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 0; align-items: start; }
-.slide-container.bleed-image-layout > .content-container { padding: 80px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
-.slide-container.bleed-image-layout > .image-container { height: 100%; width: 100%; background: radial-gradient(circle at center, #1e293b, #0f172a); display: grid; place-items: center; }
+  /* Glowing SVG borders */
+  .glow-svg{
+    border:2px solid rgba(255,255,255,0.15) !important;
+    box-shadow:0 0 0px rgba(0,255,255,0.0);
+    transition:box-shadow .4s ease, border .4s ease;
+  }
+  .glow-svg:hover{
+    border:2px solid var(--accent1) !important;
+    box-shadow:0 0 18px var(--accent1), 0 0 28px var(--accent2);
+  }
 
-/* 5. MODAL POPUP STYLES */
-.modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(5, 5, 5, 0.9); z-index: 1000;
-    display: none; justify-content: center; align-items: center;
-    backdrop-filter: blur(8px);
-    opacity: 0; transition: opacity 0.3s ease;
-}
-.modal-overlay.active { display: flex; opacity: 1; }
+  /* 3D Parallax Hover Effect for SVG Diagrams */
+  .parallax-3d{
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transform-style: preserve-3d;
+    perspective: 900px;
+  }
+  .parallax-3d:hover{
+    transform: rotateY(10deg) rotateX(-8deg) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,255,255,0.25);
+  }
+  /* Background Parallax Layers */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;
+    background-image:
+      linear-gradient(rgba(6,182,212,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6,182,212,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    mix-blend-mode:overlay;
+    transform:translateY(0);
+    transition:transform 1.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  body.parallax-up::before{ transform:translateY(-28px); }
+  body.parallax-down::before{ transform:translateY(28px); }
 
-.modal-content {
-    background: #0f172a; border: 2px solid #d946ef; border-radius: 16px;
-    width: 900px; padding: 50px; position: relative;
-    box-shadow: 0 0 50px rgba(217, 70, 239, 0.3);
-    transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-.modal-overlay.active .modal-content { transform: scale(1); }
+  /* Card Slide‑In Animations */
+  .card{
+    opacity:0;
+    transform:translateX(40px);
+    transition:opacity .8s cubic-bezier(0.16,1,0.3,1),transform .8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .slide.active .card{ opacity:1; transform:translateX(0); }
 
-.close-btn {
-    position: absolute; top: 20px; right: 20px;
-    background: none; border: none; color: #94a3b8;
-    font-size: 30px; cursor: pointer; transition: color 0.3s;
-}
-.close-btn:hover { color: #d946ef; transform: rotate(90deg); }
-
-/* 4. ANIMATIONS */
-@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
-@keyframes pulse-glow { 0% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.3); } 50% { box-shadow: 0 0 30px rgba(6, 182, 212, 0.6); } 100% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.3); } }
-.animate-float { animation: float 4s ease-in-out infinite; }
-.animate-pulse { animation: pulse-glow 3s infinite; }
+  /* Tiles slide in */
+  .tile{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity .8s cubic-bezier(0.16,1,0.3,1),transform .8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .slide.active .tile{ opacity:1; transform:translateY(0); }
 </style>
 </head>
 <body>
+<div id="slideCounter">Slide 1 / 17</div>
 
-<div class="slide-container">
-    <div style="text-align: center; z-index: 2;">
-        <h1 class="animate-float">DATA STRUCTURES</h1>
-        <p class="subtitle" style="margin-bottom: 10px;">Stack &bull; Queue &bull; Linked List</p>
-        <p style="color: #94a3b8; font-size: 20px; margin-bottom: 40px;">Computer Science & Engineering</p>
-        
-        <div style="width: 100px; height: 4px; background: #d946ef; margin: 0 auto 30px;"></div>
-        
-        <div style="display: flex; gap: 40px; justify-content: center;">
-            <div style="text-align: left;">
-                <p style="color: #06b6d4; font-size: 18px; text-transform: uppercase; margin-bottom: 5px;">Presented By</p>
-                <p style="margin:0;">Dax Joshi & Ankit</p>
-            </div>
-            <div style="width: 1px; background: #334155;"></div>
-            <div style="text-align: left;">
-                <p style="color: #06b6d4; font-size: 18px; text-transform: uppercase; margin-bottom: 5px;">References</p>
-                <p style="margin:0;">TechMax, ANSI C</p>
-            </div>
-        </div>
-    </div>
-</div>
+<div class="stage">
+  <div class="deck" id="deck">
+    <div class="track" id="track">
 
-<div class="slide-container">
-    <h2 class="slide-title">THE STACK (LIFO)</h2>
-    <div class="content-area">
-        <div class="two-column">
-            <div>
-                <h3 style="color:#06b6d4; margin-bottom: 20px;">Last-In, First-Out</h3>
-                <ul>
-                    <li><strong>Concept:</strong> Like a pile of plates. The last one placed is the first removed.</li>
-                    <li><strong>Push:</strong> Add element to top (increments <code>top</code>).</li>
-                    <li><strong>Pop:</strong> Remove top element (decrements <code>top</code>).</li>
-                    <li><strong>Overflow:</strong> Trying to push to a full stack.</li>
-                    <li><em>System Use: Managing function calls & memory frames.</em></li>
-                </ul>
-            </div>
-            <div class="image-wrapper animate-pulse">
-                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="100" y="320" width="200" height="20" rx="5" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
-                    <rect x="110" y="270" width="180" height="40" rx="5" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
-                    <text x="200" y="295" fill="#06b6d4" font-family="Orbitron" font-size="14" text-anchor="middle">DATA 10</text>
-                    <rect x="110" y="220" width="180" height="40" rx="5" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
-                    <text x="200" y="245" fill="#06b6d4" font-family="Orbitron" font-size="14" text-anchor="middle">DATA 20</text>
-                    <rect x="110" y="170" width="180" height="40" rx="5" fill="#0f172a" stroke="#d946ef" stroke-width="3"/>
-                    <text x="200" y="195" fill="#d946ef" font-family="Orbitron" font-size="14" text-anchor="middle">TOP (30)</text>
-                    <g class="animate-float">
-                        <path d="M 200 120 L 200 150" stroke="#84cc16" stroke-width="2" marker-end="url(#arrow)"/>
-                        <text x="200" y="110" fill="#84cc16" font-family="Rajdhani" font-size="16" text-anchor="middle">PUSH / POP</text>
-                    </g>
-                </svg>
-            </div>
-        </div>
-    </div>
-</div>
+      <!-- INTRO SLIDE 0: Welcome -->
+      <section class="slide">
+        <div class="title" style="font-size:60px">WELCOME TO STRUCT.IO</div>
+        <p style="max-width:900px;text-align:center;margin-top:18px">A futuristic visual journey into core Data Structures.</p>
+        <svg class="glow-svg parallax-3d" width="800" height="350" style="border-radius:12px;border:1px solid rgba(255,255,255,0.1)">
+  <rect width="800" height="350" fill="#0f172a"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#06b6d4" font-size="32">STRUCT.IO Cyber Intro </text>
+</svg>
+      </section>
 
-<div class="slide-container">
-    <h2 class="slide-title">THE QUEUE (FIFO)</h2>
-    <div class="content-area">
-        <div class="two-column">
-            <div>
-                <h3 style="color:#d946ef; margin-bottom: 20px;">First-In, First-Out</h3>
-                <ul>
-                    <li><strong>Concept:</strong> Like a ticket counter line. First come, first served.</li>
-                    <li><strong>Enqueue:</strong> Add data at the <strong>Rear</strong>.</li>
-                    <li><strong>Dequeue:</strong> Remove data from the <strong>Front</strong>.</li>
-                    <li><strong>Drawback:</strong> Searching is slow (O(N) time).</li>
-                    <li><em>Real World: CPU Scheduling, Printer Spooling.</em></li>
-                </ul>
-            </div>
-            <div class="image-wrapper animate-float">
-                 <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs><marker id="arrow-q" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d946ef" /></marker></defs>
-                    <rect x="50" y="70" width="300" height="60" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="10,5"/>
-                    <rect x="20" y="75" width="40" height="50" rx="5" fill="#0f172a" stroke="#d946ef" stroke-width="3"/>
-                    <text x="40" y="105" fill="#d946ef" font-family="Orbitron" font-size="20" text-anchor="middle">1</text>
-                    <line x1="60" y1="100" x2="10" y2="100" stroke="#d946ef" stroke-width="2" marker-end="url(#arrow-q)"/>
-                    <text x="40" y="50" fill="#d946ef" font-family="Rajdhani" font-size="14" text-anchor="middle">FRONT (Exit)</text>
-                    <rect x="70" y="75" width="40" height="50" rx="5" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
-                    <rect x="120" y="75" width="40" height="50" rx="5" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
-                    <rect x="250" y="75" width="40" height="50" rx="5" fill="#0f172a" stroke="#84cc16" stroke-width="3"/>
-                    <line x1="300" y1="100" x2="250" y2="100" stroke="#84cc16" stroke-width="2" marker-end="url(#arrow-q)"/>
-                    <text x="270" y="50" fill="#84cc16" font-family="Rajdhani" font-size="14" text-anchor="middle">REAR (Enter)</text>
-                </svg>
-            </div>
-        </div>
-    </div>
-</div>
+      <!-- INTRO SLIDE 0.5: Agenda -->
+      <section class="slide">
+        <div class="h2">Today's Roadmap</div>
+        <ul style="max-width:900px;line-height:1.8">
+          <li>Understanding Core Data Structures</li>
+          <li>Stack, Queue, Linked List</li>
+          <li>Searching Algorithms</li>
+          <li>Sorting Algorithms (Basic → Advanced)</li>
+          <li>Live Quiz + Assessment</li>
+        </ul>
+        <svg class="glow-svg parallax-3d" width="650" height="260" style="border-radius:12px;border:1px solid rgba(255,255,255,0.1)">
+  <rect width="650" height="260" fill="#0f172a"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#d946ef" font-size="28">Agenda Overview </text>
+</svg>
+      </section>
 
-<div class="slide-container bleed-image-layout">
-    <div class="content-container">
-        <h2 class="slide-title" style="margin-top: 0;">LINKED LISTS</h2>
-        <div class="content-area">
-            <h3 style="color: #84cc16;">Dynamic Organization</h3>
-            <p>Unlike arrays, nodes are scattered in memory (Non-contiguous).</p>
-            <ul style="margin-top: 20px;">
-                <li><strong>Node Structure:</strong> [ Data | Next Pointer ]</li>
-                <li><strong>Dynamic Size:</strong> Grows/shrinks instantly.</li>
-                <li><strong>Efficiency:</strong> Easy insertion/deletion.</li>
-                <li><strong>Trade-off:</strong> No random access. Must traverse sequentially.</li>
+      <!-- Slide 1: Hero -->
+      <section class="slide">
+        <div class="title">DATA STRUCTURES</div>
+        <div class="subtitle">Stack • Queue • Linked List • Searching • Sorting</div>
+        <p style="max-width:900px;margin-top:18px;text-align:center">A cyber‑themed slide deck with theory, diagrams, demos, and quizzes.</p>
+      </section>
+
+      <!-- Slide 2: Stack Theory -->
+      <section class="slide">
+        <div class="h2">THE STACK (LIFO)</div>
+        <div class="cols">
+          <div class="card">
+            <h3 style="margin-top:0;color:var(--accent1)">Last-In, First-Out</h3>
+            <ul style="margin:0;padding-left:20px;line-height:1.6;color:#cfe8f4">
+              <li>Operates like stacked plates.</li>
+              <li><strong>push()</strong> adds to top.</li>
+              <li><strong>pop()</strong> removes top.</li>
+              <li>Used in recursion, editors, OS call stack.</li>
             </ul>
+          </div>
+          <div class="card" style="display:flex;align-items:center;justify-content:center">
+            <svg class="glow-svg parallax-3d" width="320" height="260"></svg>
+          </div>
         </div>
-    </div>
-    <div class="image-container">
-        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" style="width: 80%;">
-            <circle cx="100" cy="100" r="30" fill="#0f172a" stroke="#84cc16" stroke-width="3"/>
-            <text x="100" y="105" fill="#84cc16" font-family="Orbitron" font-size="14" text-anchor="middle">HEAD</text>
-            <circle cx="250" cy="250" r="30" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
-            <text x="250" y="255" fill="#06b6d4" font-family="Orbitron" font-size="14" text-anchor="middle">NODE</text>
-            <circle cx="400" cy="400" r="30" fill="#0f172a" stroke="#d946ef" stroke-width="2"/>
-            <text x="400" y="405" fill="#d946ef" font-family="Orbitron" font-size="14" text-anchor="middle">NULL</text>
-            <line x1="125" y1="118" x2="225" y2="230" stroke="#84cc16" stroke-width="2" stroke-dasharray="5,5"/>
-            <line x1="275" y1="268" x2="375" y2="380" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5,5"/>
-             <text x="150" y="160" fill="#334155" font-family="Rajdhani" font-size="14">Pointer</text>
-        </svg>
-    </div>
-</div>
+      </section>
 
-<div class="slide-container">
-    <h2 class="slide-title">CORE OPERATIONS</h2>
-    <div class="content-area">
-        <div class="two-column">
-            <div>
-                <h3 style="color:#06b6d4;">Traversal & Modification</h3>
-                <ul>
-                    <li><strong>Traversal:</strong> Visit every node until <code>Next == NULL</code>.</li>
-                    <li><strong>Insertion (Front):</strong>
-                        <ol style="font-size: 20px; color:#94a3b8; margin-top:10px;">
-                            <li>Create New Node.</li>
-                            <li>Point New Node -> Head.</li>
-                            <li>Update Head -> New Node.</li>
-                        </ol>
-                    </li>
-                    <li><strong>Deletion (End):</strong> Traverse to the <em>second last</em> node and set its pointer to NULL.</li>
-                </ul>
-            </div>
-            <div class="tile" style="text-align: left; font-family: monospace; border-color: #84cc16;">
-                <p style="color: #84cc16; margin-bottom: 10px;">// Insertion Logic</p>
-                <p style="color: #e2e8f0; font-size: 18px;">
-                    Node newNode = new Node(data);<br>
-                    newNode.next = head;<br>
-                    head = newNode;<br>
-                </p>
-                <br>
-                <p style="color: #ef4444; margin-bottom: 10px;">// Deletion Logic (Front)</p>
-                <p style="color: #e2e8f0; font-size: 18px;">
-                    temp = head;<br>
-                    head = head.next;<br>
-                    free(temp);
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
+      <!-- Slide 3: Stack Code -->
+      <section class="slide">
+        <div class="h2">Stack — C Code Demo</div>
+        <pre class="code">#include <stdio.h>
+#define MAX 5
+int stack[MAX], top = -1;
 
-<div class="slide-container">
-    <h2 class="slide-title">ADVANCED LISTS</h2>
-    <div class="content-area">
-        <div class="tiled-content">
-            <div class="tile clickable-tile" onclick="openModal('modal-doubly')">
-                <div class="icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
-                <h3>Doubly Linked List</h3>
-                <p><strong>3 Parts:</strong> Prev + Data + Next.</p>
-                <p style="font-size: 18px; color:#94a3b8;">Can traverse Forward & Backward.</p>
-            </div>
-            
-            <div class="tile clickable-tile" onclick="openModal('modal-circular')">
-                <div class="icon"><i class="fa-solid fa-rotate"></i></div>
-                <h3>Circular Linked List</h3>
-                <p><strong>Infinite Loop:</strong> The Last Node points back to the Head.</p>
-                <p style="font-size: 18px; color:#94a3b8;">Ideal for repetitive tasks (Playlists).</p>
-            </div>
-        </div>
-    </div>
-</div>
+void push(int x){
+  if(top == MAX-1) printf("Overflow
+");
+  else stack[++top] = x;
+}
 
-<div class="slide-container">
-    <h2 class="slide-title">REAL WORLD APPS</h2>
-    <div class="content-area">
-        <div class="tiled-content">
-            <div class="image-tile">
-                <div class="image-wrapper">
-                    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="20" y="20" width="160" height="110" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
-                        <path d="M 45 60 L 135 60" fill="none" stroke="#d946ef" stroke-width="2"/>
-                        <polygon points="95,98 108,105 95,112" fill="#06b6d4"/>
-                        <path d="M 145 105 Q 160 105 155 90" fill="none" stroke="#84cc16" stroke-width="2" marker-end="url(#arrow-q)"/>
-                    </svg>
-                </div>
-                <p><strong>Music Playlist</strong><br>(Circular Linked List)</p>
-            </div>
-            <div class="image-tile">
-                <div class="image-wrapper">
-                     <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="20" y="20" width="160" height="110" rx="5" fill="#1e293b" stroke="#d946ef" stroke-width="2"/>
-                        <rect x="20" y="20" width="160" height="25" fill="#0f172a"/>
-                        <path d="M 30 65 L 20 75 L 30 85" fill="none" stroke="#06b6d4" stroke-width="3"/> 
-                        <path d="M 50 65 L 60 75 L 50 85" fill="none" stroke="#334155" stroke-width="3"/>
-                    </svg>
-                </div>
-                <p><strong>Browser History</strong><br>(Doubly Linked List)</p>
-            </div>
-             <div class="image-tile">
-                <div class="image-wrapper">
-                    <div style="width:100%; height:100%; display:grid; place-items:center;">
-                        <i class="fa-solid fa-microchip" style="font-size: 80px; color: #84cc16;"></i>
-                    </div>
-                </div>
-                <p><strong>CPU Scheduling</strong><br>(Queues)</p>
-            </div>
-        </div>
-    </div>
-</div>
+int pop(){
+  if(top == -1) return -1;
+  return stack[top--];
+}</pre>
+      </section>
 
-<div class="slide-container">
-    <div style="text-align: center;">
-        <h1 style="font-size: 80px; margin-bottom: 20px;">SUMMARY</h1>
-        <div class="tiled-content" style="gap: 20px; margin-bottom: 40px;">
-            <div class="tile" style="padding: 20px;"><h3>Stack (LIFO)</h3></div>
-            <div class="tile" style="padding: 20px;"><h3>Queue (FIFO)</h3></div>
-            <div class="tile" style="padding: 20px;"><h3>Linked List (Dynamic)</h3></div>
-        </div>
-        <p class="subtitle" style="color: #06b6d4;">Q & A SESSION</p>
-        <p style="margin-top: 20px; color: #94a3b8;">Thank you for listening</p>
-    </div>
-</div>
+      <!-- Slide 4: Queue Theory -->
+      <section class="slide">
+        <div class="h2">QUEUE (FIFO)</div>
+        <p style="max-width:900px">Elements leave in the same order they arrived.</p>
+      </section>
 
-<div id="modal-doubly" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" onclick="closeModal('modal-doubly')"><i class="fa-solid fa-xmark"></i></button>
-        <h2 style="color: #d946ef; font-family: 'Orbitron'; margin-bottom: 20px;">DOUBLY LINKED LIST</h2>
-        
-        <div class="two-column" style="gap: 40px;">
-            <div>
-                <h3 style="color: #06b6d4; margin-bottom: 15px;">Structure & Logic</h3>
-                <p style="font-size: 20px; color: #e2e8f0; line-height: 1.6;">
-                    Unlike a Singly Linked List, a Doubly Linked List node has <strong>three</strong> components:
-                </p>
-                <ul style="margin-top: 20px;">
-                    <li><strong>Prev:</strong> Pointer to the previous node.</li>
-                    <li><strong>Data:</strong> The value stored.</li>
-                    <li><strong>Next:</strong> Pointer to the next node.</li>
-                </ul>
-                <p style="font-size: 18px; color: #94a3b8; margin-top: 20px;">
-                    <strong style="color: #84cc16;">Advantage:</strong> You can traverse in both directions (Forward & Backward).<br>
-                    <strong style="color: #ef4444;">Disadvantage:</strong> Requires extra memory for the extra pointer.
-                </p>
-            </div>
-            
-            <div style="background: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; text-align: center;">
-                <p style="color: #94a3b8; font-family: monospace; margin-bottom: 20px;">// NODE VISUALIZATION</p>
-                
-                <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
-                    <div style="display:flex; border: 2px solid #06b6d4; border-radius: 8px; overflow: hidden;">
-                        <div style="padding: 10px; background: #0f172a; color: #94a3b8; border-right: 1px solid #334155;">NULL</div>
-                        <div style="padding: 10px; background: #06b6d4; color: #0f172a; font-weight: bold;">10</div>
-                        <div style="padding: 10px; background: #0f172a; color: #d946ef; border-left: 1px solid #334155;">NEXT</div>
-                    </div>
-                    
-                    <i class="fa-solid fa-arrow-right-arrow-left" style="color: #84cc16; font-size: 20px;"></i>
-                    
-                    <div style="display:flex; border: 2px solid #06b6d4; border-radius: 8px; overflow: hidden;">
-                        <div style="padding: 10px; background: #0f172a; color: #d946ef; border-right: 1px solid #334155;">PREV</div>
-                        <div style="padding: 10px; background: #06b6d4; color: #0f172a; font-weight: bold;">20</div>
-                        <div style="padding: 10px; background: #0f172a; color: #94a3b8; border-left: 1px solid #334155;">NULL</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+      <!-- Slide 5: Queue Code -->
+      <section class="slide">
+        <div class="h2">Queue — C Demo</div>
+        <pre class="code">#include <stdio.h>
+#define MAX 5
+int queue[MAX], front = -1, rear = -1;
 
-<div id="modal-circular" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" onclick="closeModal('modal-circular')"><i class="fa-solid fa-xmark"></i></button>
-        <h2 style="color: #d946ef; font-family: 'Orbitron'; margin-bottom: 20px;">CIRCULAR LINKED LIST</h2>
-        
-        <div class="two-column" style="gap: 40px;">
-            <div>
-                <h3 style="color: #06b6d4; margin-bottom: 15px;">The Infinite Loop</h3>
-                <p style="font-size: 20px; color: #e2e8f0; line-height: 1.6;">
-                    In a Circular Linked List, the <strong>Last Node</strong> (Tail) is connected back to the <strong>First Node</strong> (Head).
-                </p>
-                <ul style="margin-top: 20px;">
-                    <li><strong>No NULL:</strong> There is no end. Traversal loops forever unless stopped.</li>
-                    <li><strong>Round Robin:</strong> Used when resources need to be shared repeatedly.</li>
-                    <li><strong>Head Pointer:</strong> Still required to know where the list "starts".</li>
-                </ul>
-                <p style="font-size: 18px; color: #94a3b8; margin-top: 20px;">
-                    <strong style="color: #84cc16;">Advantage:</strong> Can reach any node from any other node.<br>
-                    <strong style="color: #ef4444;">Risk:</strong> Infinite loops if your code doesn't check for the Head.
-                </p>
+void enqueue(int x){
+  if(rear == MAX-1) printf("Overflow
+");
+  else{
+    if(front == -1) front = 0;
+    queue[++rear] = x;
+  }
+}
+
+int dequeue(){
+  if(front == -1 || front > rear) return -1;
+  return queue[front++];
+}</pre>
+      </section>
+
+      <!-- Slide 6: Linked List Theory -->
+      <section class="slide">
+        <div class="h2">LINKED LISTS</div>
+        <p style="max-width:900px">Nodes connected via pointers; dynamic; great for insert/delete.</p>
+      </section>
+
+      <!-- Slide 7: Linked List Code -->
+      <section class="slide">
+        <div class="h2">Linked List — C Demo</div>
+        <pre class="code">#include <stdio.h>
+#include <stdlib.h>
+
+struct Node{ int data; struct Node* next; };
+struct Node* head = NULL;
+
+void insertFront(int x){
+  struct Node* n = malloc(sizeof(struct Node));
+  n->data = x; n->next = head; head = n;
+}
+
+void display(){ struct Node* t = head; while(t){ printf("%d -> ", t->data); t = t->next; } }</pre>
+      </section>
+
+      <!-- Slide 8: Complexity -->
+      <section class="slide">
+        <div class="h2">TIME & SPACE COMPLEXITY</div>
+        <p>O(1), O(log n), O(n), O(n log n), O(n²)</p>
+      </section>
+
+      <!-- Slide 9: Searching Overview -->
+      <section class="slide">
+        <div class="h2">SEARCHING</div>
+        <p>Linear Search (O(n)) • Binary Search (O(log n))</p>
+      </section>
+
+      <!-- Slide 10: Linear Search Code -->
+      <section class="slide">
+        <div class="h2">Linear Search — C Code</div>
+        <pre class="code">int linearSearch(int arr[], int n, int key){
+  for(int i=0;i<n;i++) if(arr[i]==key) return i;
+  return -1;
+}</pre>
+      </section>
+
+      <!-- Slide 11: Binary Search Code -->
+      <section class="slide">
+        <div class="h2">Binary Search — C Code</div>
+        <pre class="code">int binarySearch(int a[], int n, int k){
+  int l=0,h=n-1;
+  while(l<=h){
+    int m=(l+h)/2;
+    if(a[m]==k) return m;
+    if(k < a[m]) h=m-1;
+    else l=m+1;
+  }
+  return -1;
+}</pre>
+      </section>
+
+      <!-- Slide 12: Sorting Overview -->
+      <section class="slide">
+        <div class="h2">SORTING</div>
+        <p>Bubble • Selection • Insertion • Merge • Quick</p>
+      </section>
+
+      <!-- Slide 12.5: More Sorting Algorithms Intro -->
+      <section class="slide">
+        <div class="h2">MORE SORTING ALGORITHMS</div>
+        <p style="max-width:900px">Quick Sort • Heap Sort • Counting Sort • Radix Sort</p>
+      </section>
+
+      <!-- Slide 13: Quick Sort Theory -->
+      <section class="slide">
+        <div class="h2">Quick Sort — Theory</div>
+        <p style="max-width:900px">Quick Sort is a Divide & Conquer algorithm that selects a pivot, partitions the array around the pivot, and recursively sorts the partitions.</p>
+        <ul style="max-width:900px;line-height:1.6">
+          <li>Average Time: <strong>O(n log n)</strong></li>
+          <li>Worst Time: <strong>O(n²)</strong> (bad pivot selection)</li>
+          <li>Space: <strong>O(log n)</strong></li>
+          <li>Not Stable</li>
+        </ul>
+      </section>
+
+      <!-- Slide 14: Quick Sort Code -->
+      <section class="slide">
+        <div class="h2">Quick Sort — C Code</div>
+        <pre class="code">int partition(int a[], int low, int high){
+  int pivot=a[high], i=low-1;
+  for(int j=low;j<high;j++){
+    if(a[j] < pivot){
+      i++;
+      int t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+  }
+  int t=a[i+1]; a[i+1]=a[high]; a[high]=t;
+  return i+1;
+}
+
+void quickSort(int a[], int low, int high){
+  if(low < high){
+    int pi = partition(a,low,high);
+    quickSort(a,low,pi-1);
+    quickSort(a,pi+1,high);
+  }
+}</pre>
+      </section>
+
+      <!-- Slide 15: Heap Sort Theory -->
+      <section class="slide">
+        <div class="h2">Heap Sort — Theory</div>
+        <p style="max-width:900px">Heap Sort builds a max-heap and repeatedly extracts the maximum. Efficient and consistent.</p>
+        <ul style="max-width:900px;line-height:1.6">
+          <li>Time: <strong>O(n log n)</strong></li>
+          <li>Space: <strong>O(1)</strong></li>
+          <li>Not Stable</li>
+        </ul>
+      </section>
+
+      <!-- Slide 16: Heap Sort Code -->
+      <section class="slide">
+        <div class="h2">Heap Sort — C Code</div>
+        <pre class="code">void heapify(int a[], int n, int i){
+  int largest=i, l=2*i+1, r=2*i+2;
+  if(l<n && a[l] > a[largest]) largest=l;
+  if(r<n && a[r] > a[largest]) largest=r;
+  if(largest!=i){
+    int t=a[i]; a[i]=a[largest]; a[largest]=t;
+    heapify(a,n,largest);
+  }
+}
+
+void heapSort(int a[], int n){
+  for(int i=n/2-1;i>=0;i--) heapify(a,n,i);
+  for(int i=n-1;i>=0;i--){
+    int t=a[0]; a[0]=a[i]; a[i]=t;
+    heapify(a,i,0);
+  }
+}</pre>
+      </section>
+
+      <!-- Slide 17: Counting Sort Theory -->
+      <section class="slide">
+        <div class="h2">Counting Sort — Theory</div>
+        <p style="max-width:900px">Non-comparison sorting algorithm for small integer ranges.</p>
+        <ul style="max-width:900px;line-height:1.6">
+          <li>Time: <strong>O(n + k)</strong></li>
+          <li>Space: <strong>O(k)</strong></li>
+          <li>Stable</li>
+        </ul>
+      </section>
+
+      <!-- Slide 18: Counting Sort Code -->
+      <section class="slide">
+        <div class="h2">Counting Sort — C Code</div>
+        <pre class="code">void countingSort(int a[], int n, int max){
+  int count[max+1];
+  for(int i=0;i<=max;i++) count[i]=0;
+  for(int i=0;i<n;i++) count[a[i]]++;
+  int k=0;
+  for(int i=0;i<=max;i++)
+    while(count[i]--) a[k++]=i;
+}</pre>
+      </section>
+
+      <!-- Slide 19: Radix Sort Theory -->
+      <section class="slide">
+        <div class="h2">Radix Sort — Theory</div>
+        <p style="max-width:900px">Sorts digits from least significant to most significant using Counting Sort as a subroutine.</p>
+        <ul style="max-width:900px;line-height:1.6">
+          <li>Time: <strong>O(d × (n + k))</strong></li>
+          <li>Stable</li>
+        </ul>
+      </section>
+
+      <!-- Slide 20: Radix Sort Code -->
+      <section class="slide">
+        <div class="h2">Radix Sort — C Code</div>
+        <pre class="code">int getMax(int a[], int n){
+  int mx=a[0];
+  for(int i=1;i<n;i++) if(a[i]>mx) mx=a[i];
+  return mx;
+}
+
+void countSort(int a[], int n, int exp){
+  int out[n], count[10]={0};
+  for(int i=0;i<n;i++) count[(a[i]/exp)%10]++;
+  for(int i=1;i<10;i++) count[i]+=count[i-1];
+  for(int i=n-1;i>=0;i--){ out[count[(a[i]/exp)%10]-1]=a[i]; count[(a[i]/exp)%10]--; }
+  for(int i=0;i<n;i++) a[i]=out[i];
+}
+
+void radixSort(int a[], int n){
+  int m=getMax(a,n);
+  for(int exp=1; m/exp>0; exp*=10)
+    countSort(a,n,exp);
+}</pre>
+      </section>
+
+      <!-- Slide 13: Bubble Sort Code -->
+      <section class="slide">
+        <div class="h2">Bubble Sort — C Code</div>
+        <pre class="code">void bubbleSort(int a[], int n){
+  for(int i=0;i<n-1;i++)
+    for(int j=0;j<n-i-1;j++)
+      if(a[j] > a[j+1]){
+        int t=a[j]; a[j]=a[j+1]; a[j+1]=t;
+      }
+}</pre>
+      </section>
+
+      <!-- Slide 14: Merge Sort Code -->
+      <section class="slide">
+        <div class="h2">Merge Sort — C Code</div>
+        <pre class="code">void mergeSort(int a[], int l, int r){
+  if(l<r){
+    int m=(l+r)/2;
+    mergeSort(a,l,m);
+    mergeSort(a,m+1,r);
+    merge(a,l,m,r);
+  }
+}</pre>
+      </section>
+
+      <!-- Slide 15: Quiz Intro -->
+      <section class="slide">
+        <div class="h2">QUIZ</div>
+        <p>Test your DSA basics.</p>
+      </section>
+
+      <!-- Slide 16: Quiz -->
+      <section class="slide" id="quiz" style="align-items:flex-start;overflow:auto;padding:36px 60px">
+        <div class="h2">Quiz — Live</div>
+        <div style="width:100%;max-width:920px;margin-top:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div class="muted">Timer: <span id="timerDisplay">00:00</span></div>
+          </div>
+
+          <div style="height:10px;background:#0b1220;border-radius:8px;margin-bottom:18px"><div id="progressFill" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:8px"></div></div>
+
+          <div id="game-area" style="background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+            <div style="text-align:center;padding:60px 20px">
+              <button class="arrow-btn" onclick="initGame()">Start Assessment</button>
             </div>
-            
-            <div style="background: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; text-align: center;">
-                <p style="color: #94a3b8; font-family: monospace; margin-bottom: 20px;">// LOOP VISUALIZATION</p>
-                
-                <div style="display: flex; gap: 10px; justify-content: center; align-items: center; position: relative;">
-                    <div style="display:flex; border: 2px solid #84cc16; border-radius: 8px; overflow: hidden;">
-                        <div style="padding: 10px; background: #06b6d4; color: #0f172a; font-weight: bold;">HEAD</div>
-                        <div style="padding: 10px; background: #0f172a; color: #d946ef; border-left: 1px solid #334155;">NEXT</div>
-                    </div>
-                    
-                    <i class="fa-solid fa-arrow-right" style="color: #84cc16; font-size: 20px;"></i>
-                    
-                    <div style="display:flex; border: 2px solid #06b6d4; border-radius: 8px; overflow: hidden;">
-                        <div style="padding: 10px; background: #06b6d4; color: #0f172a; font-weight: bold;">TAIL</div>
-                        <div style="padding: 10px; background: #0f172a; color: #d946ef; border-left: 1px solid #334155;">NEXT</div>
-                    </div>
-                    
-                </div>
-                <div style="margin-top: 15px; color: #d946ef;">
-                    <i class="fa-solid fa-rotate-left"></i> (Points back to Head)
-                </div>
-            </div>
+          </div>
         </div>
+      </section>
+
+      <!-- Slide X: Real Diagrams (Stack) -->
+<section class="slide">
+  <div class="h2">Stack — Real Diagram</div>
+  <svg class="glow-svg parallax-3d" width="700" height="360" viewBox="0 0 700 360" style="border-radius:14px;border:1px solid rgba(255,255,255,0.1)">
+    <rect width="700" height="360" fill="#071026" rx="12"/>
+    <!-- stack plates -->
+    <g id="stack-plates" transform="translate(220,40)">
+      <rect x="0" y="220" width="260" height="28" rx="6" fill="#052530" stroke="#06b6d4" stroke-width="3" />
+      <rect x="10" y="170" width="240" height="36" rx="8" fill="#052530" stroke="#06b6d4" stroke-width="3" />
+      <rect x="20" y="120" width="220" height="36" rx="8" fill="#052530" stroke="#06b6d4" stroke-width="3" />
+      <rect x="30" y="70" width="200" height="36" rx="8" fill="#052530" stroke="#06b6d4" stroke-width="3" />
+      <!-- TOP pointer -->
+      <text x="130" y="60" text-anchor="middle" fill="#a6f0f4" font-size="14">TOP</text>
+      <line x1="130" y1="64" x2="130" y2="70" stroke="#a6f0f4" stroke-width="2" marker-end="url(#arrow)" />
+    </g>
+
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="#a6f0f4" />
+      </marker>
+    </defs>
+
+    <!-- labels -->
+    <text x="80" y="60" fill="#9fb8cb" font-size="14">Push → adds to top</text>
+    <text x="80" y="80" fill="#9fb8cb" font-size="14">Pop → removes from top</text>
+
+    <!-- interactive hint -->
+    <text x="350" y="320" text-anchor="middle" fill="#84cc16" font-size="13">Hover to glow — tap on mobile</text>
+  </svg>
+  <p style="max-width:900px">Shows stack frames, push/pop flow, top pointer movement. Use push to place items on top and pop to remove them.</p>
+</section>
+
+<!-- Slide X: Queue — Real Diagram -->
+<section class="slide">
+  <div class="h2">Queue — Real Diagram</div>
+  <svg class="glow-svg parallax-3d" width="700" height="360" viewBox="0 0 700 360" style="border-radius:14px;border:1px solid rgba(255,255,255,0.1)">
+    <rect width="700" height="360" fill="#071026" rx="12"/>
+    <!-- queue boxes -->
+    <g transform="translate(80,120)">
+      <rect x="0" y="0" width="540" height="80" rx="10" fill="#04121b" stroke="#334155" stroke-dasharray="6,6" />
+      <rect x="10" y="10" width="80" height="60" rx="6" fill="#052530" stroke="#d946ef" stroke-width="3" />
+      <rect x="110" y="10" width="80" height="60" rx="6" fill="#052530" stroke="#06b6d4" stroke-width="3" />
+      <rect x="210" y="10" width="80" height="60" rx="6" fill="#052530" stroke="#84cc16" stroke-width="3" />
+      <rect x="310" y="10" width="80" height="60" rx="6" fill="#052530" stroke="#06b6d4" stroke-width="3" />
+      <rect x="410" y="10" width="80" height="60" rx="6" fill="#052530" stroke="#d946ef" stroke-width="3" />
+      <!-- front/rear arrows -->
+      <text x="20" y="-6" fill="#a6f0f4" font-size="13">FRONT</text>
+      <line x1="50" y1="-2" x2="50" y2="10" stroke="#a6f0f4" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="490" y="-6" fill="#84cc16" font-size="13">REAR</text>
+      <line x1="450" y1="-2" x2="450" y2="10" stroke="#84cc16" stroke-width="2" marker-end="url(#arrow)"/>
+    </g>
+
+    <text x="350" y="320" text-anchor="middle" fill="#84cc16" font-size="13">Enqueue adds at rear — Dequeue removes from front</text>
+  </svg>
+  <p style="max-width:900px">Front & Rear pointers are shown; FIFO ordering ensures oldest element is removed first.</p>
+</section>
+
+<!-- Slide X: Linked List — Real Diagram -->
+<section class="slide">
+  <div class="h2">Linked List — Real Diagram</div>
+  <svg class="glow-svg parallax-3d" width="700" height="360" viewBox="0 0 700 360" style="border-radius:14px;border:1px solid rgba(255,255,255,0.1)">
+    <rect width="700" height="360" fill="#071026" rx="12"/>
+    <!-- nodes -->
+    <g transform="translate(80,140)">
+      <g id="node1"><rect x="0" y="0" width="110" height="48" rx="8" fill="#052530" stroke="#84cc16" stroke-width="3"/><text x="55" y="30" text-anchor="middle" fill="#cfe8f4">[data|next]</text></g>
+      <g transform="translate(160,0)" id="node2"><rect x="0" y="0" width="110" height="48" rx="8" fill="#052530" stroke="#06b6d4" stroke-width="3"/><text x="55" y="30" text-anchor="middle" fill="#cfe8f4">[data|next]</text></g>
+      <g transform="translate(320,0)" id="node3"><rect x="0" y="0" width="110" height="48" rx="8" fill="#052530" stroke="#d946ef" stroke-width="3"/><text x="55" y="30" text-anchor="middle" fill="#cfe8f4">[data|next]</text></g>
+      <!-- arrows -->
+      <line x1="110" y1="24" x2="160" y2="24" stroke="#9fb8cb" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="270" y1="24" x2="320" y2="24" stroke="#9fb8cb" stroke-width="2" marker-end="url(#arrow)"/>
+    </g>
+    <text x="350" y="320" text-anchor="middle" fill="#84cc16" font-size="13">Nodes link via pointers; head points to first node.</text>
+  </svg>
+  <p style="max-width:900px">Shows how nodes are connected and how traversal moves from head to tail via next pointers.</p>
+</section>
+
+<!-- Slide X: Pivot Partition (Quick Sort) -->
+<section class="slide">
+  <div class="h2">Quick Sort — Pivot Partition Diagram</div>
+  <svg class="glow-svg parallax-3d" width="700" height="360" viewBox="0 0 700 360" style="border-radius:14px;border:1px solid rgba(255,255,255,0.1)">
+    <rect width="700" height="360" fill="#071026" rx="12"/>
+    <!-- bars -->
+    <g transform="translate(60,120)">
+      <!-- sample array bars -->
+      <rect x="0" y="60" width="40" height="120" fill="#334155"/>
+      <rect x="60" y="20" width="40" height="160" fill="#334155"/>
+      <rect x="120" y="100" width="40" height="80" fill="#334155"/>
+      <rect x="180" y="40" width="40" height="140" fill="#06b6d4"/> <!-- pivot colored -->
+      <rect x="240" y="140" width="40" height="40" fill="#334155"/>
+      <rect x="300" y="80" width="40" height="100" fill="#334155"/>
+    </g>
+    <text x="350" y="280" text-anchor="middle" fill="#06b6d4" font-size="13">Pivot highlighted; partition separates <tspan fill="#84cc16">smaller</tspan> & <tspan fill="#d946ef">greater</tspan></text>
+  </svg>
+  <p style="max-width:900px">Visualizes selecting a pivot and reorganizing elements around it during partition.</p>
+</section>
+
+<!-- Slide X: Heap Tree Diagram -->
+<section class="slide">
+  <div class="h2">Heap Sort — Max Heap Tree</div>
+  <svg class="glow-svg parallax-3d" width="700" height="360" viewBox="0 0 700 360" style="border-radius:14px;border:1px solid rgba(255,255,255,0.1)">
+    <rect width="700" height="360" fill="#071026" rx="12"/>
+    <!-- heap nodes -->
+    <g transform="translate(300,40)">
+      <circle cx="50" cy="30" r="24" fill="#d946ef"/><text x="50" y="36" text-anchor="middle" fill="#071026">50</text>
+      <g transform="translate(-120,90)"><circle cx="50" cy="30" r="22" fill="#d946ef"/><text x="50" y="36" text-anchor="middle" fill="#071026">30</text></g>
+      <g transform="translate(0,90)"><circle cx="50" cy="30" r="22" fill="#d946ef"/><text x="50" y="36" text-anchor="middle" fill="#071026">45</text></g>
+      <line x1="50" y1="54" x2="-70" y2="120" stroke="#9fb8cb" stroke-width="2"/>
+      <line x1="50" y1="54" x2="50" y2="120" stroke="#9fb8cb" stroke-width="2"/>
+    </g>
+    <text x="350" y="320" text-anchor="middle" fill="#d946ef" font-size="13">Heap property: parent &gt;= children (max-heap)</text>
+  </svg>
+  <p style="max-width:900px">Shows parent-child relationships and heap property used for heap sort operations.</p>
+</section>
+
+<!-- Slide X: Radix Buckets Diagram -->
+<section class="slide">
+  <div class="h2">Radix Sort — Buckets Diagram</div>
+  <svg class="glow-svg parallax-3d" width="700" height="360" viewBox="0 0 700 360" style="border-radius:14px;border:1px solid rgba(255,255,255,0.1)">
+    <rect width="700" height="360" fill="#071026" rx="12"/>
+    <g transform="translate(60,140)">
+      <rect x="0" y="40" width="80" height="80" fill="#083018" stroke="#84cc16" stroke-width="2"/><text x="40" y="30" text-anchor="middle" fill="#84cc16">Bucket 0</text>
+      <rect x="120" y="40" width="80" height="80" fill="#083018" stroke="#84cc16" stroke-width="2"/><text x="160" y="30" text-anchor="middle" fill="#84cc16">Bucket 1</text>
+      <rect x="240" y="40" width="80" height="80" fill="#083018" stroke="#84cc16" stroke-width="2"/><text x="280" y="30" text-anchor="middle" fill="#84cc16">Bucket 2</text>
+      <rect x="360" y="40" width="80" height="80" fill="#083018" stroke="#84cc16" stroke-width="2"/><text x="400" y="30" text-anchor="middle" fill="#84cc16">Bucket 3</text>
+      <rect x="480" y="40" width="80" height="80" fill="#083018" stroke="#84cc16" stroke-width="2"/><text x="520" y="30" text-anchor="middle" fill="#84cc16">Bucket 4</text>
+    </g>
+    <text x="350" y="320" text-anchor="middle" fill="#84cc16" font-size="13">Buckets collect numbers by digit pass (LSB → MSB)</text>
+  </svg>
+  <p style="max-width:900px">Buckets group numbers by digits; radix sorts repeatedly bucket by each digit from least significant to most.</p>
+</section>
+
+<!-- Slide X: Custom SVG Cyber Icons -->
+<section class="slide">
+  <div class="h2">Cyber-Styled Icons</div>
+  <div class="tiles">
+    <div class="tile"><h4>Stack</h4><svg class="glow-svg parallax-3d" width="80" height="80"><rect x="10" y="10" width="60" height="60" fill="#06b6d4" opacity="0.6"/></svg></div>
+    <div class="tile"><h4>Queue</h4><svg class="glow-svg parallax-3d" width="80" height="80"><circle cx="40" cy="40" r="30" stroke="#d946ef" stroke-width="4" fill="none" opacity="0.7"/></svg></div>
+    <div class="tile"><h4>Linked List</h4><svg class="glow-svg parallax-3d" width="120" height="60"><rect x="5" y="20" width="30" height="20" fill="#84cc16"/><rect x="45" y="20" width="30" height="20" fill="#84cc16"/><rect x="85" y="20" width="30" height="20" fill="#84cc16"/><line x1="35" y1="30" x2="45" y2="30" stroke="#9fb8cb"/><line x1="75" y1="30" x2="85" y2="30" stroke="#9fb8cb"/></svg></div>
+  </div>
+</section>
+
+<!-- Slide X: About the Authors -->
+<section class="slide">
+  <div class="h2">ABOUT THE AUTHORS</div>
+  <p style="max-width:900px">This presentation integrates advanced data structure concepts with visual clarity. Based on content provided by:<br><br>
+  <strong>Ankit Bhatt</strong> — Electrical Engineering<br>
+  <strong>Dax Joshi</strong> — Computer Science and Engineering<br><br>
+  References: TechMax • ANSI C • Jenny’s Lectures CS/IT • Guidance by Harsh Sir & Neaim Sir.</p>
+</section>
+
+<!-- Slide 17: End -->
+      <section class="slide">
+        <div class="h2">THANK YOU</div>
+        <p class="muted">Review concepts or retry the quiz anytime.</p>
+      </section>
+
     </div>
+
+    <div class="nav">
+      <div class="arrows">
+        <button class="arrow-btn" id="prevBtn">◀</button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="arrows">
+        <button class="arrow-btn" id="nextBtn">▶</button>
+      </div>
+    </div>
+
+  </div>
 </div>
 
 <script>
-    function openModal(modalId) {
-        document.getElementById(modalId).classList.add('active');
-    }
-    function closeModal(modalId) {
-        document.getElementById(modalId).classList.remove('active');
-    }
+/* ===== Clean Slide Controller (Option B) ===== */
+class SlideController {
+  constructor(trackId = 'track') {
+    this.track = document.getElementById(trackId);
+    if (!this.track) return;
+    this.slides = Array.from(this.track.children);
+    this.dotsEl = document.getElementById('dots');
+    this.prevBtn = document.getElementById('prevBtn');
+    this.nextBtn = document.getElementById('nextBtn');
+    this.counterEl = document.getElementById('slideCounter');
+    this.index = 0;
+    this.startX = null;
+    this._bound = {};
+    this._init();
+  }
+
+  _init() {
+    this._buildDots();
+    this._bindEvents();
+    this.update();
+    this._markActive();
+  }
+
+  _buildDots() {
+    if (!this.dotsEl) return;
+    this.dotsEl.innerHTML = '';
+    this.slides.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot';
+      d.addEventListener('click', () => this.goTo(i));
+      this.dotsEl.appendChild(d);
+    });
+    this.dots = Array.from(this.dotsEl.children);
+  }
+
+  _bindEvents() {
+    if (this.prevBtn) this.prevBtn.addEventListener('click', () => this.goTo(this.index - 1));
+    if (this.nextBtn) this.nextBtn.addEventListener('click', () => this.goTo(this.index + 1));
+
+    this._bound.keydown = (e) => {
+      if (e.key === 'ArrowRight') this.goTo(this.index + 1);
+      if (e.key === 'ArrowLeft') this.goTo(this.index - 1);
+      if (e.key === 'Home') this.goTo(0);
+      if (e.key === 'End') this.goTo(this.slides.length - 1);
+    };
+    window.addEventListener('keydown', this._bound.keydown);
+
+    this._bound.touchstart = (e) => {
+      this.startX = e.touches ? e.touches[0].clientX : e.clientX;
+    };
+    this._bound.touchend = (e) => {
+      if (this.startX === null) return;
+      const dx = (e.changedTouches ? e.changedTouches[0].clientX : e.clientX) - this.startX;
+      if (dx < -40) this.goTo(this.index + 1);
+      if (dx > 40) this.goTo(this.index - 1);
+      this.startX = null;
+    };
+
+    this.track.addEventListener('touchstart', this._bound.touchstart);
+    this.track.addEventListener('touchend', this._bound.touchend);
+    this.track.addEventListener('mousedown', this._bound.touchstart);
+    this.track.addEventListener('mouseup', this._bound.touchend);
+
+    this._bound.resize = () => this._render();
+    window.addEventListener('resize', this._bound.resize);
+  }
+
+  _render() {
+    this.track.style.transform = `translateX(-${this.index * 100}%)`;
+  }
+
+  _markActive() {
+    this.slides.forEach((s, i) => s.classList.toggle('active', i === this.index));
+    if (this.dots) this.dots.forEach(d => d.classList.remove('active'));
+    if (this.dots && this.dots[this.index]) this.dots[this.index].classList.add('active');
+    if (this.counterEl) this.counterEl.innerText = `Slide ${this.index + 1} / ${this.slides.length}`;
+  }
+
+  _handleParallax() {
+    document.body.classList.remove('parallax-up', 'parallax-down');
+    void document.body.offsetWidth;
+    const dir = this.index > 0 ? 'parallax-down' : 'parallax-up';
+    document.body.classList.add(dir);
+  }
+
+  update() {
+    this._render();
+    this._markActive();
+  }
+
+  goTo(i) {
+    const newIndex = Math.max(0, Math.min(this.slides.length - 1, i));
+    if (newIndex === this.index) return;
+    this.index = newIndex;
+    this.update();
+    this._handleParallax();
+  }
+}
+
+const SLIDES = new SlideController('track');
+window.goToSlide = (i) => { if (SLIDES) SLIDES.goTo(i); };
+window.slideIndexById = (id) => {
+  const tr = document.getElementById('track');
+  return Array.from(tr ? tr.children : []).findIndex(s => s.id === id);
+};
 </script>
 
-</body>
-</html>
+<script>
+/* Quiz from user */
+const questions=[
+ { q:"Head pointer stores address of:",a:["Last node","First node","NULL","Stack"],c:1 },
+ { q:"Tail pointer points to:",a:["Middle","Last node","Head","Root"],c:1 },
+ { q:"To traverse a Linked List, we start at:",a:["Tail","Head","Middle","Root"],c:1 },
+ { q:"Binary tree max children:",a:["1","2","3","4"],c:1 },
+ { q:"Leaf node has:",a:["0 children","1 child","2 children","3 children"],c:0 },
+
+ { q:"Root node has no:",a:["Parent","Child","Value","Height"],c:0 },
+ { q:"BST left child contains:",a:["Larger","Smaller","Equal","Random"],c:1 },
+ { q:"BST right child contains:",a:["Smaller","Larger","Equal","Random"],c:1 },
+ { q:"Graph contains:",a:["Nodes & Edges","Rows","Files","Levels"],c:0 },
+ { q:"DFS uses:",a:["Queue","Stack","Array","List"],c:1 },
+
+ { q:"BFS uses:",a:["Queue","Stack","Heap","Tree"],c:0 },
+ { q:"Sorting means:",a:["Randomizing","Arranging","Encrypting","Expanding"],c:1 },
+ { q:"Bubble Sort is:",a:["Fast","O(n^2)","O(log n)","Recursive"],c:1 },
+ { q:"Merge Sort uses:",a:["Divide & Conquer","Greedy","Backtracking","Random"],c:0 },
+ { q:"Linear Search:",a:["O(1)","O(n)","O(log n)","O(n^2)"],c:1 },
+
+ { q:"Best search for sorted array:",a:["Binary","Linear","Hashing","Insert"],c:0 },
+ { q:"Hashmap uses:",a:["Key-value pairs","Symbols","Trees","Lists"],c:0 },
+ { q:"Collision occurs in:",a:["Stack","Hash Table","Tree","Queue"],c:1 },
+ { q:"O(1) means:",a:["Constant","Linear","Log","Quadratic"],c:0 },
+ { q:"Nested loops typically:",a:["O(1)","O(n)","O(n^2)","O(n log n)"],c:2 }
+];
+
+let current=0,score=0,xp=0,time=0,timerInterval=null;
+function startTimer(){timerInterval=setInterval(()=>{time++;document.getElementById("timerDisplay").innerText=`${String(Math.floor(time/60)).padStart(2,'0')}:${String(time%60).padStart(2,'0')}`;},1000);}
+function initGame(){current=0;score=0;xp=0;time=0;document.getElementById("progressFill").style.width="0%";if(timerInterval)clearInterval(timerInterval);startTimer();loadQuestion();}
+function loadQuestion(){if(current>=questions.length)return endQuiz();let q=questions[current];document.getElementById("progressFill").style.width=`${(current/questions.length)*100}%`;document.getElementById("game-area").innerHTML=`<div class='question-text'>${q.q}</div><div class='options'>${q.a.map((t,i)=>`<button class='option' onclick='handleAnswer(${i},this)'>${t}</button>`).join('')}</div>`;}
+function handleAnswer(i,btn){let correct=questions[current].c;let opts=document.querySelectorAll('.option');opts.forEach(b=>b.style.pointerEvents='none');if(i===correct){btn.classList.add('correct');xp+=100;score++;}else{btn.classList.add('wrong');opts[correct].classList.add('correct');}setTimeout(()=>{current++;loadQuestion();},900);}
+function endQuiz(){clearInterval(timerInterval);document.getElementById("game-area").innerHTML=`<h2>Quiz Complete!</h2><p><strong>Score:</strong> ${score}/${questions.length}</p><p><strong>Total XP:</strong> ${xp}</p><p><strong>Time:</strong> ${document.getElementById("timerDisplay").innerText}</p><button class='option' onclick='initGame()'>Try Again</button>`;}
+</script>
+
+</body></html>
